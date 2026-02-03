@@ -1,6 +1,4 @@
 import 'dart:async';
-import 'dart:ffi';
-
 import 'package:flutter/material.dart';
 import 'package:flip_card/flip_card.dart'; // Para el giro
 import 'package:qr_flutter/qr_flutter.dart'; // Para el QR
@@ -21,9 +19,9 @@ class _CarnetDigitalState extends State<CarnetDigital>
   // 1. VARIABLES DE ESTADO
 
   // variable de nombre
-  String nombre = "PATRICIO RAFAEL";
+  String nombre = "MARIA ELIZABETH";
   // variable de apellido
-  String apellido = "PRIETO SIGUENZA";
+  String apellido = "TACURI GUAMAN";
   // variable de carnet estudiantil
   String csEs = "Carnet Estudiantil";
   // variable para la hambuerguesa drawer
@@ -44,32 +42,31 @@ class _CarnetDigitalState extends State<CarnetDigital>
 
   @override
   Widget build(BuildContext context) {
-
     // voy a crear una variable para obtener el tamaño real de un dispositivo
     final dispositivo_size = MediaQuery.of(context).size;
 
     return Scaffold(
       // conentando la variable de la hamburguesa
       key: _scaffoldKey,
-    
+
       // implementación del tamaño completo de pantalla telefono
       body: Stack(
         children: [
           Container(
             width: dispositivo_size.width,
             height: dispositivo_size.height,
-            padding: EdgeInsets.fromLTRB(10,30,10,10),
+            padding: EdgeInsets.fromLTRB(10, 30, 10, 10),
             child: FlipCard(
               direction: FlipDirection.HORIZONTAL,
-            front: _buildCard(isFront: true), 
-            back: _buildCard(isFront: false),
+              front: _buildCard(isFront: true),
+              back: _buildCard(isFront: false),
             ),
           ),
 
           // botón de la hamburguesa
           Positioned(
-            top:55,
-            left:25,
+            top: 55,
+            left: 25,
             child: GestureDetector(
               onTap: () => _scaffoldKey.currentState?.openDrawer(),
               child: Container(
@@ -78,13 +75,12 @@ class _CarnetDigitalState extends State<CarnetDigital>
                   color: Colors.white.withOpacity(0.3),
                   shape: BoxShape.circle,
                 ),
-                child: Icon(Icons.menu, size:30, color: Colors.blue[900]),
-              )
-            )
-          )
+                child: Icon(Icons.menu, size: 30, color: Colors.blue[900]),
+              ),
+            ),
+          ),
         ],
       ),
-
 
       // creación del menu lateral opciones
       drawer: Drawer(
@@ -188,9 +184,14 @@ class _CarnetDigitalState extends State<CarnetDigital>
         boxShadow: [BoxShadow(color: Colors.black26, blurRadius: 10)],
         border: Border.all(color: Colors.blue.shade900, width: 2),
         // imagen de fondo
-        image: DecorationImage(image: AssetImage('assets/background.png'),
-        fit: BoxFit.cover,
-        colorFilter: ColorFilter.mode(Colors.white.withOpacity(0.7),BlendMode.dstATop,))
+        image: DecorationImage(
+          image: AssetImage('assets/background.png'),
+          fit: BoxFit.cover,
+          colorFilter: ColorFilter.mode(
+            Colors.white.withOpacity(0.7),
+            BlendMode.dstATop,
+          ),
+        ),
       ),
       // 3. EL STACK (Capas)
       child: ClipRRect(
@@ -236,42 +237,50 @@ class _CarnetDigitalState extends State<CarnetDigital>
     return Column(
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
-
         // foto de la unidad educativa
         // encabeado
         Column(
           children: [
-            Image.asset('assets/UPS-logo.png',
-            height: 60,
-            fit: BoxFit.contain,
-            ),
+            Image.asset('assets/UPS-logo.png', height: 55, fit: BoxFit.contain),
             SizedBox(height: 10),
             // palabras de carnet estudiantil
-            Text(csEs,
-            style: TextStyle(
-              color : Colors.blue[900],
-              fontWeight: FontWeight.bold,
-              fontSize: 24
-            )
+            Text(
+              csEs,
+              style: TextStyle(
+                color: Colors.blue[900],
+                fontWeight: FontWeight.bold,
+                fontSize: 24,
+              ),
             ),
-
           ],
         ),
         // // itulo superior(carnet estudiantil)
         // Text(csEs, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 22)),
 
         // foto para la aplicación
-        CircleAvatar(radius: 80, backgroundColor: Colors.blueGrey), // Tu foto
-        SizedBox(height: 40),
+        CircleAvatar(
+          radius: 100,
+          backgroundColor: Colors.blueGrey,
+          backgroundImage: AssetImage('assets/avatar1.jpeg'),
+        ), // Tu foto
+        SizedBox(height: 10),
 
         // nombres del usuario
         Text(
           nombre,
-          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+            fontSize: 20,
+            height: -1.5,
+          ),
         ),
         Text(
           apellido,
-          style: TextStyle(fontWeight: FontWeight.normal, fontSize: 18),
+          style: TextStyle(
+            fontWeight: FontWeight.normal,
+            fontSize: 18,
+            height: -0.3,
+          ),
         ),
 
         // // CODIGO QR
@@ -329,7 +338,7 @@ class _CarnetDigitalState extends State<CarnetDigital>
         //         eyeStyle: QrEyeStyle(
         //           eyeShape: QrEyeShape.square,
         //           color: Colors.black,
-        //         ), 
+        //         ),
         //         // fin de colores base
         //         //nose
         //         dataModuleStyle: QrDataModuleStyle(
@@ -350,117 +359,160 @@ class _CarnetDigitalState extends State<CarnetDigital>
         // ),
         // SizedBox(height: 40),
         // ...existing code...
-// Stack(
-//   children: [
-//     Container(
-//       padding: EdgeInsets.all(10),
-//       decoration: BoxDecoration(
-//         color: Colors.white,
-//         borderRadius: BorderRadius.circular(10),
-//         border: Border.all(color: Colors.blue.shade900, width: 3),
-//       ),
-//       child: ShaderMask(
-//         blendMode: BlendMode.srcIn,
-//         shaderCallback: (Rect bounds) {
-//           return LinearGradient(
-//             begin: Alignment.topLeft,
-//             end: Alignment.bottomRight,
-//             colors: [
-//               Colors.yellow.shade600,
-//               Colors.blue.shade900,
-//             ],
-//             stops: [0.3, 0.7],
-//           ).createShader(bounds);
-//         },
-//         child: QrImageView(
-//           data: qrCode,
-//           version: QrVersions.auto,
-//           size: 230.0,
-//           eyeStyle: QrEyeStyle(
-//             eyeShape: QrEyeShape.square,
-//             color: Colors.white,
-//           ),
-//           dataModuleStyle: QrDataModuleStyle(
-//             dataModuleShape: QrDataModuleShape.square,
-//             color: Colors.white,
-//           ),
-//         ),
-//       ),
-//     ),
-//     Positioned.fill(
-//       child: ClipRRect(
-//         borderRadius: BorderRadius.circular(10),
-//         child: _efectoBrillo(),
-//       ),
-//     ),
-//   ],
-// ),
-// SizedBox(height: 40),
-// // ...existing code...
-Container(
-  // 1. EL CONTENEDOR BLANCO CON BORDE AZUL
-  padding: EdgeInsets.all(15), // Un poco más de espacio interno
-  decoration: BoxDecoration(
-    color: Colors.white,
-    borderRadius: BorderRadius.circular(20), // Bordes más redondeados como la imagen
-    border: Border.all(color: Colors.blue.shade900, width: 3),
-    boxShadow: [
-      BoxShadow(
-        color: Colors.black12,
-        blurRadius: 10,
-        offset: Offset(0, 5),
-      )
-    ],
-  ),
-  child: Stack(
-    children: [
-      // 2. EL GRADIENTE APLICADO AL QR
-      ShaderMask(
-        blendMode: BlendMode.srcIn, // Esto "pinta" el gradiente solo donde hay puntos negros
-        shaderCallback: (Rect bounds) {
-          return LinearGradient(
-            // Ajustamos la dirección para que sea más horizontal (izquierda a derecha)
-            begin: Alignment.centerLeft,
-            end: Alignment.centerRight,
-            colors: [
-              Color(0xFFD4AF37), // Un dorado más preciso
-              Colors.blue.shade900, // Azul oscuro
-            ],
-            // Ajustamos los stops para que el dorado no se coma todo el QR
-            stops: [0.1, 0.6], 
-          ).createShader(bounds);
-        },
-        child: QrImageView(
-          data: qrCode,
-          version: 8,
-          size: 200.0,
-          gapless: false, // Importante: false ayuda a que se vean los puntos separados
-          
-          // 3. LA CLAVE: CAMBIAR A CÍRCULOS
-          dataModuleStyle: QrDataModuleStyle(
-            dataModuleShape: QrDataModuleShape.square, // Esto crea el efecto de puntos
-            color: Colors.black, // Color base (el ShaderMask lo reemplazará)
-          ),
-          
-          eyeStyle: QrEyeStyle(
-            eyeShape: QrEyeShape.square, // Mantenemos cuadrado para las esquinas
-            color: Colors.black, // Color base
-          ),
-        ),
-      ),
-      
-      // 4. EL EFECTO DE BRILLO (Tu código original, ajustado al tamaño)
-      Positioned.fill(
-        // child: ClipRRect(
-        //   borderRadius: BorderRadius.circular(10),
-          child: _efectoBrillo(),
-        ),
-      // ),
-    ],
-  ),
-),
+        // Stack(
+        //   children: [
+        //     Container(
+        //       padding: EdgeInsets.all(10),
+        //       decoration: BoxDecoration(
+        //         color: Colors.white,
+        //         borderRadius: BorderRadius.circular(10),
+        //         border: Border.all(color: Colors.blue.shade900, width: 3),
+        //       ),
+        //       child: ShaderMask(
+        //         blendMode: BlendMode.srcIn,
+        //         shaderCallback: (Rect bounds) {
+        //           return LinearGradient(
+        //             begin: Alignment.topLeft,
+        //             end: Alignment.bottomRight,
+        //             colors: [
+        //               Colors.yellow.shade600,
+        //               Colors.blue.shade900,
+        //             ],
+        //             stops: [0.3, 0.7],
+        //           ).createShader(bounds);
+        //         },
+        //         child: QrImageView(
+        //           data: qrCode,
+        //           version: QrVersions.auto,
+        //           size: 230.0,
+        //           eyeStyle: QrEyeStyle(
+        //             eyeShape: QrEyeShape.square,
+        //             color: Colors.white,
+        //           ),
+        //           dataModuleStyle: QrDataModuleStyle(
+        //             dataModuleShape: QrDataModuleShape.square,
+        //             color: Colors.white,
+        //           ),
+        //         ),
+        //       ),
+        //     ),
+        //     Positioned.fill(
+        //       child: ClipRRect(
+        //         borderRadius: BorderRadius.circular(10),
+        //         child: _efectoBrillo(),
+        //       ),
+        //     ),
+        //   ],
+        // ),
+        // SizedBox(height: 40),
+        // // ...existing code...
+        // Container(
+        //   // 1. EL CONTENEDOR BLANCO CON BORDE AZUL
+        //   padding: EdgeInsets.all(15), // Un poco más de espacio interno
+        //   decoration: BoxDecoration(
+        //     color: Colors.white,
+        //     borderRadius: BorderRadius.circular(20), // Bordes más redondeados como la imagen
+        //     border: Border.all(color: Colors.blue.shade900, width: 3),
+        //     boxShadow: [
+        //       BoxShadow(
+        //         color: Colors.black12,
+        //         blurRadius: 10,
+        //         offset: Offset(0, 5),
+        //       )
+        //     ],
+        //   ),
+        //   child: Stack(
+        //     children: [
+        //       // 2. EL GRADIENTE APLICADO AL QR
+        //       ShaderMask(
+        //         blendMode: BlendMode.srcIn, // Esto "pinta" el gradiente solo donde hay puntos negros
+        //         shaderCallback: (Rect bounds) {
+        //           return LinearGradient(
+        //             // Ajustamos la dirección para que sea más horizontal (izquierda a derecha)
+        //             begin: Alignment.centerLeft,
+        //             end: Alignment.centerRight,
+        //             colors: [
+        //               Color(0xFFD4AF37), // Un dorado más preciso
+        //               Colors.blue.shade900, // Azul oscuro
+        //             ],
+        //             // Ajustamos los stops para que el dorado no se coma todo el QR
+        //             stops: [0.1, 0.6],
+        //           ).createShader(bounds);
+        //         },
+        //         child: QrImageView(
+        //           data: qrCode,
+        //           version: 8,
+        //           size: 200.0,
+        //           gapless: false, // Importante: false ayuda a que se vean los puntos separados
 
-// codigo para la imagen inferior
+        //           // 3. LA CLAVE: CAMBIAR A CÍRCULOS
+        //           dataModuleStyle: QrDataModuleStyle(
+        //             dataModuleShape: QrDataModuleShape.square, // Esto crea el efecto de puntos
+        //             color: Colors.black, // Color base (el ShaderMask lo reemplazará)
+        //           ),
+
+        //           eyeStyle: QrEyeStyle(
+        //             eyeShape: QrEyeShape.square, // Mantenemos cuadrado para las esquinas
+        //             color: Colors.black, // Color base
+        //           ),
+        //         ),
+        //       ),
+
+        //       // 4. EL EFECTO DE BRILLO (Tu código original, ajustado al tamaño)
+        //       Positioned.fill(
+        //         // child: ClipRRect(
+        //         //   borderRadius: BorderRadius.circular(10),
+        //           child: _efectoBrillo(),
+        //         ),
+        //       // ),
+        //     ],
+        //   ),
+        // ),
+        // ...existing code...
+        SizedBox(
+          width: 240,
+          height: 240, // tamaño fijo para que el Stack tenga espacio
+          child: Container(
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: Colors.blue.shade900, width: 3),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black12,
+                  blurRadius: 10,
+                  offset: Offset(0, 5),
+                ),
+              ],
+            ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(20),
+              child: Stack(
+                children: [
+                  Positioned.fill(
+                    child: QrImageView(
+                      data: qrCode,
+                      version: 8,
+                      gapless: false,
+                      dataModuleStyle: QrDataModuleStyle(
+                        dataModuleShape: QrDataModuleShape.square,
+                        color: Colors.blue.shade900,
+                      ),
+                      eyeStyle: QrEyeStyle(
+                        eyeShape: QrEyeShape.square,
+                        color: Colors.blue.shade900,
+                      ),
+                    ),
+                  ),
+                  Positioned.fill(child: _efectoBrillo()),
+                ],
+              ),
+            ),
+          ),
+        ),
+        // ...existing code...
+
+        // codigo para la imagen inferior
         Align(
           alignment: Alignment.bottomLeft,
           child: Padding(
@@ -485,11 +537,80 @@ Container(
       });
     }
   }
-// ===== cara trasera =============
+
+  // // ===== cara trasera =============
+  // Widget _contenidoTrasero() {
+  //   return Column(
+  //     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+  //     children: [
+  //       Column(
+  //         children: [
+  //           Image.asset('assets/UPS-logo.png', height: 60, fit: BoxFit.contain),
+  //           SizedBox(height: 10),
+  //           Text(
+  //             csEs,
+  //             style: TextStyle(
+  //               color: Colors.blue[900],
+  //               fontWeight: FontWeight.bold,
+  //               fontSize: 24,
+  //             ),
+  //           ),
+  //           // foto para la aplicación
+  //           CircleAvatar(
+  //             radius: 100,
+  //             backgroundColor: Colors.blueGrey,
+  //             backgroundImage: AssetImage('assets/avatar1.jpeg'),
+  //           ), // Tu foto
+  //           SizedBox(height: 10),
+
+  //           // nombres del usuario
+  //           Text(
+  //             nombre,
+  //             style: TextStyle(
+  //               fontWeight: FontWeight.bold,
+  //               fontSize: 20,
+  //               height: -1.5,
+  //             ),
+  //           ),
+  //           Text(
+  //             apellido,
+  //             style: TextStyle(
+  //               fontWeight: FontWeight.normal,
+  //               fontSize: 18,
+  //               height: -0.3,
+  //             ),
+  //           ),
+  //           // creación linea amarilla divisora
+  //           Divider(
+  //             color: Colors.yellow[700]!.withOpacity(0.4),
+  //             thickness: 3,
+  //             indent: 20,
+  //             endIndent: 20,
+  //           ),
+
+  //           // codigo para la imagen inferior
+  //           Align(
+  //             alignment: Alignment.bottomLeft,
+  //             child: Padding(
+  //               padding: EdgeInsets.only(left: 10, bottom: 10),
+  //               child: Image.asset('assets/SALESIANOS-logo.png', width: 50),
+  //             ),
+  //           ),
+
+  //           // final del codigo de la imagen inferior
+  //         ],
+  //       ),
+  //     ],
+  //   );
+  // }
+  // ===== cara trasera =============
   Widget _contenidoTrasero() {
     return Column(
+      // 1. ALINEACIÓN PRINCIPAL (Igual que el frente)
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
+        
+        // --- BLOQUE 1: ENCABEZADO ---
         Column(
           children: [
             Image.asset('assets/UPS-logo.png', height: 60, fit: BoxFit.contain),
@@ -502,43 +623,96 @@ Container(
                 fontSize: 24,
               ),
             ),
-            // foto para la aplicación
-            CircleAvatar(
-              radius: 80,
-              backgroundColor: Colors.blueGrey,
-            ), // Tu foto
-            SizedBox(height: 40),
+          ],
+        ),
 
-            // nombres del usuario
-            Text(
+        // --- BLOQUE 2: FOTO ---
+        CircleAvatar(
+          radius: 100,
+          backgroundColor: Colors.blueGrey,
+          backgroundImage: AssetImage('assets/avatar1.jpeg'),
+        ),
+
+        // --- BLOQUE 3: NOMBRE ---
+        Column(
+          children: [
+             Text(
               nombre,
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20, height: 1.0),
             ),
             Text(
               apellido,
-              style: TextStyle(fontWeight: FontWeight.normal, fontSize: 18),
+              style: TextStyle(fontWeight: FontWeight.normal, fontSize: 18, height: 1.0),
             ),
-            // creación linea amarilla divisora
-            Divider(
-              color: Colors.yellow[700]!.withOpacity(0.4),
-              thickness: 3,
-              indent: 20,
-              endIndent: 20,
-            ),
-
-            // codigo para la imagen inferior
-            Align(
-              alignment: Alignment.bottomLeft,
-              child: Padding(
-                padding: EdgeInsets.only(left: 10, bottom: 10),
-                child: Image.asset('assets/SALESIANOS-logo.png', width: 50),
-              ),
-            ),
-
-            // final del codigo de la imagen inferior
           ],
         ),
+
+        // --- BLOQUE 4: DATOS ACADÉMICOS (Reemplaza al QR) ---
+        // IMPORTANTE: Le damos una altura fija similar al QR del frente (aprox 200-230)
+        // para que la distribución vertical no cambie al girar.
+        Container(
+          height: 230, 
+          width: double.infinity,
+          padding: EdgeInsets.symmetric(horizontal: 20), // Margen a los lados
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start, // Alineado a la izquierda
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              // La línea amarilla
+              Divider(
+                color: Colors.yellow[700]!.withOpacity(0.8),
+                thickness: 3,
+                endIndent: 20, // Que no llegue hasta el final
+              ),
+              SizedBox(height: 10),
+              
+              // CARRERA
+              Text(
+                "CARRERA DE COMPUTACIÓN",
+                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: Colors.black87),
+              ),
+              SizedBox(height: 8),
+
+              // EMAIL (Uso RichText para combinar estilos Azul/Negro)
+              _infoText("Email:", "ttacuri@est.ups.edu.ec"),
+              
+              // C.I.
+              _infoText("C.I.:", "0301241120"),
+              
+              // CAMPUS
+              _infoText("CAMPUS:", "El Vecino"),
+            ],
+          ),
+        ),
+
+        // --- BLOQUE 5: LOGO INFERIOR ---
+        Align(
+          alignment: Alignment.bottomLeft,
+          child: Padding(
+            padding: EdgeInsets.only(left: 10, bottom: 10),
+            child: Image.asset('assets/SALESIANOS-logo.png', width: 50),
+          ),
+        ),
       ],
+    );
+  }
+
+  // Pequeña función auxiliar para no repetir código en los textos (Email, CI, Campus)
+  Widget _infoText(String label, String value) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 4.0),
+      child: RichText(
+        text: TextSpan(
+          style: TextStyle(fontSize: 15, color: Colors.black87, fontFamily: 'Arial'), // Fuente base
+          children: [
+            TextSpan(
+              text: "$label ", 
+              style: TextStyle(fontWeight: FontWeight.bold, color: Colors.blue[900])
+            ),
+            TextSpan(text: value),
+          ],
+        ),
+      ),
     );
   }
 

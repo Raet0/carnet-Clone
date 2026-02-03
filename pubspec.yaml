@@ -67,6 +67,7 @@ flutter:
     - assets/UPS-logo.png
     - assets/SALESIANOS-logo.png
     - assets/background.png
+    - assets/avatar1.jpeg
 
   # To add assets to your application, add an assets section, like this:
   # assets:
