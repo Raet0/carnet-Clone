@@ -36,7 +36,11 @@ dependencies:
   cupertino_icons: ^1.0.8
   flip_card: ^0.7.0
   qr_flutter: ^4.1.0
+
+  # acceder a la camara del dispositivo
   image_picker: ^1.2.1
+  # conservar permanencia de la imagen escogida
+  path_provider: ^2.1.2
 
 dev_dependencies:
   flutter_test:
@@ -59,6 +63,9 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
+  assets:
+    - assets/UPS-logo.png
+    - assets/SALESIANOS-logo.png
 
   # To add assets to your application, add an assets section, like this:
   # assets:
